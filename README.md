@@ -18,6 +18,13 @@ lag, so for the latest months `Dividend`, `Earnings`, `Real Dividend`,
 them in. `PE10` (the Shiller CAPE ratio) is also blank for 1871-01 through
 1880-12, because it needs 10 years of trailing real earnings.
 
+`Real Price`, `Real Dividend` and `Real Earnings` are in dollars of the latest
+month in the file: Shiller rebases them at every update, so the whole real
+series shifts slightly each month. The latest month is provisional: its price
+and long interest rate are a single day's value (for example "Nov price is Nov
+12th close") and its CPI is estimated, and Shiller replaces them with the
+monthly figures at the next update.
+
 Earlier versions of this dataset extended the series after 2023 with price-only
 rows from FRED. Shiller's data now covers recent months, so that extension has
 been removed.
