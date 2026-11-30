@@ -1,7 +1,7 @@
 {
   "name": "s-and-p-500",
   "title": "Standard and Poor's (S&P) 500 Index Data including Dividend, Earnings and P/E Ratio",
-  "description": "Monthly S&P 500 index data from January 1871 to the present, sourced from Robert Shiller's dataset and extended with recent price data from the Federal Reserve Bank of St. Louis (FRED). Includes nominal and inflation-adjusted price, dividend, earnings, CPI, 10-year interest rate, and the Shiller CAPE (PE10) ratio.",
+  "description": "Monthly S&P 500 index data from January 1871 to the present, from Robert Shiller's dataset. Includes nominal and inflation-adjusted price, dividend, earnings, CPI, 10-year interest rate, and the Shiller CAPE (PE10) ratio.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -12,13 +12,8 @@
   "sources": [
     {
       "name": "Robert Shiller",
-      "path": "http://www.econ.yale.edu/~shiller/data.htm",
+      "path": "https://shillerdata.com/",
       "title": "Robert Shiller"
-    },
-    {
-      "name": "Federal Reserve Bank of St. Louis (FRED)",
-      "path": "https://fred.stlouisfed.org/series/SP500",
-      "title": "S&P 500 Index (FRED)"
     }
   ],
   "contributors": [
@@ -74,28 +69,28 @@
           },
           {
             "type": "number",
-            "description": "Inflation-adjusted S&P 500 price in January 2000 dollars",
+            "description": "Inflation-adjusted S&P 500 price, in dollars of the latest month in the file (Shiller rebases real values at each update)",
             "name": "Real Price"
           },
           {
             "type": "number",
-            "description": "Inflation-adjusted dividend per share in January 2000 dollars",
+            "description": "Inflation-adjusted dividend per share, in dollars of the latest month in the file (Shiller rebases real values at each update)",
             "name": "Real Dividend"
           },
           {
             "type": "number",
-            "description": "Inflation-adjusted earnings per share in January 2000 dollars",
+            "description": "Inflation-adjusted earnings per share, in dollars of the latest month in the file (Shiller rebases real values at each update)",
             "name": "Real Earnings"
           },
           {
             "type": "number",
-            "description": "Cyclically Adjusted Price Earnings Ratio P/E10 or CAPE. Values are 0.0 for 1871-01 through 1880-12 (the first 120 months) because computing PE10 requires 10 years of trailing real earnings history. Values are also 0.0 for FRED-only extension rows beyond the Shiller dataset.",
+            "description": "Cyclically Adjusted Price Earnings Ratio P/E10 or CAPE. Blank for 1871-01 through 1880-12 (the first 120 months), because computing PE10 requires 10 years of trailing real earnings history.",
             "name": "PE10"
           }
         ]
       },
       "name": "data",
-      "description": "Monthly S&P 500 index data from 1871 to present, including price, dividend, earnings, CPI, interest rate, inflation-adjusted values, and the Shiller CAPE (PE10) ratio. Recent months beyond the Shiller dataset are extended with FRED price data; for those rows only SP500 is populated and all other fields are 0."
+      "description": "Monthly S&P 500 index data from 1871 to present, including price, dividend, earnings, CPI, interest rate, inflation-adjusted values, and the Shiller CAPE (PE10) ratio. Shiller publishes dividends and earnings with a lag, so for the latest months those columns (and the values derived from them) are blank until he fills them in."
     }
   ],
   "related": [
@@ -140,7 +135,7 @@
     {
       "name": "real-vs-nominal",
       "title": "S&P 500: Real vs Nominal Price (1871–present)",
-      "description": "Nominal S&P 500 index vs inflation-adjusted (real) price in January 2000 dollars. On a log scale, the long-run real return is visible as a steady upward trend, while the nominal line accelerates sharply post-1980. Major drawdowns — 1929, 1973, 2000, 2008 — appear as dips in both series.",
+      "description": "Nominal S&P 500 index vs inflation-adjusted (real) price, in dollars of the latest month in the file. On a log scale, the long-run real return is visible as a steady upward trend, while the nominal line accelerates sharply post-1980. Major drawdowns — 1929, 1973, 2000, 2008 — appear as dips in both series.",
       "resources": ["data"],
       "specType": "plot",
       "spec": {

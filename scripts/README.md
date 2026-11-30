@@ -12,12 +12,12 @@ Install the required python libraries :
 
 You can also work on a [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) .
 
-## Make the package and publish it
-The purpose of the project is to compute the datapackage, to test it and to publish it to a git repository :
+## Build the package
+The purpose of the project is to compute the datapackage and to test it:
 
 	make
 
-## Only make the package locally and test it
-If you work on the code, you might want to skip to publish step :
+## Run only the checks
+The unit tests for the parser, without fetching the workbook:
 
-	make valid.txt
+	cd scripts && python -m unittest test_process

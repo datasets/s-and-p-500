@@ -9,20 +9,27 @@ in the US (top 500 by market cap).
 
 The data provided here is a tidied and CSV'd version of that collected and
 prepared by the Economist Robert Shiller and made [available on his
-website][shiller]. The Shiller dataset currently extends through **2023-06**.
-Months after that are extended automatically with S&P 500 price data from the
-[Federal Reserve Bank of St. Louis (FRED)][fred]. Because FRED only publishes
-the index price, those rows contain only the `SP500` value; `Dividend`,
-`Earnings`, `Consumer Price Index`, `Long Interest Rate`, `Real Price`,
-`Real Dividend`, `Real Earnings`, and `PE10` are `0` for all rows from
-2023-07 onward.
+website][shiller], which he keeps updating. A GitHub Action downloads his
+latest workbook on the 1st of each month.
 
-Additionally, `PE10` (the Shiller CAPE ratio) is `0` for the first ~10 years of the
-dataset (1871-01 through 1880-12) because computing it requires 10 years of
-trailing real earnings history, which is not yet available at the start of the series.
+Blank cells mean "not known": Shiller publishes dividends and earnings with a
+lag, so for the latest months `Dividend`, `Earnings`, `Real Dividend`,
+`Real Earnings` and, where it depends on them, `PE10` are blank until he fills
+them in. `PE10` (the Shiller CAPE ratio) is also blank for 1871-01 through
+1880-12, because it needs 10 years of trailing real earnings.
 
-[shiller]: http://www.econ.yale.edu/~shiller/data.htm
-[fred]: https://fred.stlouisfed.org/series/SP500
+`Real Price`, `Real Dividend` and `Real Earnings` are in dollars of the latest
+month in the file: Shiller rebases them at every update, so the whole real
+series shifts slightly each month. The latest month is provisional: its price
+and long interest rate are a single day's value (for example "Nov price is Nov
+12th close") and its CPI is estimated, and Shiller replaces them with the
+monthly figures at the next update.
+
+Earlier versions of this dataset extended the series after 2023 with price-only
+rows from FRED. Shiller's data now covers recent months, so that extension has
+been removed.
+
+[shiller]: https://shillerdata.com/
 
 ### Source Data Construction
 
@@ -36,6 +43,8 @@ slightly reformatted):
 > Stock price data are monthly averages of daily closing prices through January 2000, the last month available as this book goes to press. The CPI-U (Consumer Price Index-All Urban Consumers) published by the U.S. Bureau of Labor Statistics begins in 1913; for years before 1913 1 spliced to the CPI Warren and Pearson's price index, by multiplying it by the ratio of the indexes in January 1913. December 1999 and January 2000 values for the CPI-U are extrapolated. See George F. Warren and Frank A. Pearson, Gold and Prices (New York: John Wiley and Sons, 1935). Data are from their Table 1, pp. 11–14.
 >
 > For the Plots, I have multiplied the inflation-corrected series by a constant so that their value in january 2000 equals their nominal value, i.e., so that all prices are effectively in January 2000 dollars.
+
+That passage describes the original book edition. In the current workbook, and in this dataset, real values are in dollars of the latest month (see above).
 
 
 ## License

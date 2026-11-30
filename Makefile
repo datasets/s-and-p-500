@@ -1,21 +1,17 @@
 all: valid.txt
 
-FRED_SP500_URL = https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500
+# Always refetch: Shiller updates the workbook in place.
+archive/shiller.xls: FORCE
+	python scripts/fetch_shiller.py
 
-archive:
-	mkdir -p archive
-
-archive/fred_sp500.csv: archive
-	curl -L "$(FRED_SP500_URL)" -o archive/fred_sp500.csv
-
-data:
-	mkdir -p data
-
-data/data.csv: data archive/fred_sp500.csv scripts/update_from_fred.py
-	python scripts/update_from_fred.py
+data/data.csv: archive/shiller.xls scripts/process.py
+	python scripts/process.py
 
 valid.txt: data/data.csv datapackage.json scripts/test_data.py
+	python -m unittest discover -s scripts -p "test_process.py"
 	python scripts/test_data.py
 	echo "Datapackage is valid" > valid.txt
 
-.PHONY: all
+FORCE:
+
+.PHONY: all FORCE
