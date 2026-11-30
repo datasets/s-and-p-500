@@ -44,6 +44,8 @@ slightly reformatted):
 >
 > For the Plots, I have multiplied the inflation-corrected series by a constant so that their value in january 2000 equals their nominal value, i.e., so that all prices are effectively in January 2000 dollars.
 
+That passage describes the original book edition. In the current workbook, and in this dataset, real values are in dollars of the latest month (see above).
+
 
 ## License
 

@@ -1,4 +1,5 @@
 import os
+import sys
 import unittest
 from goodtables import validate
 import datapackage
@@ -54,8 +55,5 @@ class TestData(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    try:
-        dp = datapackage.DataPackage('datapackage.json')
-        unittest.TextTestRunner(verbosity=2).run(unittest.TestLoader().loadTestsFromTestCase(TestData))
-    except Exception as e:
-        raise e
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.TestLoader().loadTestsFromTestCase(TestData))
+    sys.exit(0 if result.wasSuccessful() else 1)

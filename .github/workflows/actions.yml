@@ -14,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# One run at a time per branch, so two runs never push over each other
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -61,5 +66,6 @@ jobs:
           echo "No changes to commit"
         else
           git commit -m "Automated commit"
+          git pull --rebase origin main
           git push origin main
         fi
