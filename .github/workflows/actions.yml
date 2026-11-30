@@ -42,6 +42,15 @@ jobs:
     - name: Show the newest rows
       run: tail -n 6 data/data.csv
 
+    - name: Upload the built data for review
+      if: github.event_name == 'pull_request'
+      uses: actions/upload-artifact@v4
+      with:
+        name: built-data
+        path: |
+          data/
+          archive/shiller.xls
+
     - name: Push and Commit
       if: github.ref == 'refs/heads/main'
       run: |
