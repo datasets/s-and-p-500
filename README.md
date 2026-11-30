@@ -56,3 +56,6 @@ explicitly license under the ODC Public Domain Dedication and License (PDDL)).
 That said, it would be natural to credit Robert Shiller for preparing this
 dataset and kindly making it publicly available.
 
+## Trademark
+
+S&P 500® is a trademark of S&P Dow Jones Indices LLC. DataHub is not affiliated with, sponsored by or endorsed by S&P Dow Jones Indices LLC.
