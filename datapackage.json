@@ -1,8 +1,12 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "name": "s-and-p-500",
-  "title": "Standard and Poor's (S&P) 500 Index Data including Dividend, Earnings and P/E Ratio",
-  "description": "Monthly S&P 500 index data from January 1871 to the present, from Robert Shiller's dataset. Includes nominal and inflation-adjusted price, dividend, earnings, CPI, 10-year interest rate, and the Shiller CAPE (PE10) ratio.",
+  "title": "S&P 500 index, dividends, earnings and P/E ratio since 1871",
+  "description": "US shares cost about 38 times their average earnings of the past ten years, more than twice the long-run norm of 17. Only the dot-com bubble of 1999–2000 saw them pricier. Monthly S&P 500 prices, dividends, earnings and Shiller's CAPE ratio since 1871, from Robert Shiller.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -134,94 +138,196 @@
   ],
   "views": [
     {
-      "name": "real-vs-nominal",
-      "title": "S&P 500: Real vs Nominal Price (1871–present)",
-      "description": "Nominal S&P 500 index vs inflation-adjusted (real) price, in dollars of the latest month in the file. On a log scale, the long-run real return is visible as a steady upward trend, while the nominal line accelerates sharply post-1980. Major drawdowns — 1929, 1973, 2000, 2008 — appear as dips in both series.",
-      "resources": ["data"],
-      "specType": "plot",
-      "spec": {
-        "dateFields": ["Date"],
-        "filter": { "field": "Real Price", "gte": 1 },
-        "height": 420,
-        "marginLeft": 70,
-        "x": { "label": null },
-        "y": { "label": "Index Level — log scale (data spans 3 orders of magnitude)", "type": "log", "tickFormat": ",.0f", "grid": true },
-        "marks": [
-          {
-            "type": "line",
-            "x": "Date", "y": "SP500", "stroke": "#1d4ed8",
-            "strokeWidth": 1.5, "tip": true
-          },
-          {
-            "type": "line",
-            "x": "Date", "y": "Real Price", "stroke": "#dc2626",
-            "strokeWidth": 1.5, "tip": true
-          },
-          {
-            "type": "text",
-            "staticData": [{ "x": "1960-01-01", "y": 52, "label": "Nominal" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#1d4ed8", "fontSize": 12, "fontWeight": "600", "textAnchor": "start"
-          },
-          {
-            "type": "text",
-            "staticData": [{ "x": "1960-01-01", "y": 420, "label": "Real (inflation-adj.)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#dc2626", "fontSize": 12, "fontWeight": "600", "textAnchor": "start"
-          }
-        ]
-      }
-    },
-    {
       "name": "cape-ratio",
-      "title": "Shiller CAPE Ratio (PE10) — S&P 500 Valuation",
-      "description": "The cyclically adjusted price-to-earnings ratio (CAPE or PE10) smooths out earnings cycles by using 10-year average real earnings. Readings above 25 have historically preceded major corrections: 1929 (peaked ~33), 2000 dot-com bubble (peaked ~44), 2022 (~38). The long-run average is ~17.",
-      "resources": ["data"],
+      "title": "US shares are pricier than at any time except the dot-com bubble",
+      "description": "Shiller's CAPE ratio: the S&P 500's price divided by its average inflation-adjusted earnings over the previous ten years. The long-run average is about 17.",
+      "resources": [
+        "data"
+      ],
       "specType": "plot",
       "spec": {
-        "dateFields": ["Date"],
-        "filter": { "field": "PE10", "gte": 1 },
-        "height": 380,
-        "marginLeft": 55,
-        "x": { "label": null },
-        "y": { "label": "CAPE Ratio", "grid": true },
+        "dateFields": [
+          "Date"
+        ],
+        "filter": {
+          "field": "PE10",
+          "gte": 1
+        },
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "Price ÷ 10-year average earnings",
+          "grid": true,
+          "domain": [
+            0,
+            50
+          ]
+        },
         "marks": [
           {
             "type": "ruleY",
-            "staticData": [{ "y": 25 }],
-            "y": "y", "stroke": "#f97316", "strokeDasharray": "4,4", "tip": false
-          },
-          {
-            "type": "ruleY",
-            "staticData": [{ "y": 17 }],
-            "y": "y", "stroke": "#9ca3af", "strokeDasharray": "4,4", "tip": false
+            "staticData": [
+              {
+                "y": 17
+              }
+            ],
+            "y": "y",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
           },
           {
             "type": "line",
-            "x": "Date", "y": "PE10",
-            "stroke": "#374151", "strokeWidth": 1.5, "tip": true
+            "x": "Date",
+            "y": "PE10",
+            "stroke": "#111827",
+            "tip": true
           },
           {
             "type": "text",
-            "staticData": [{ "x": "1920-01-01", "y": 26.5, "label": "Overvalued (>25)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#f97316", "fontSize": 11, "textAnchor": "start"
+            "staticData": [
+              {
+                "x": "1872-01-01",
+                "y": 17,
+                "label": "Long-run average: about 17"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -8
           },
           {
             "type": "text",
-            "staticData": [{ "x": "1920-01-01", "y": 18.5, "label": "Historical avg (~17)" }],
-            "x": "x", "y": "y", "text": "label",
-            "fill": "#9ca3af", "fontSize": 11, "textAnchor": "start"
+            "staticData": [
+              {
+                "x": "1929-09-01",
+                "y": 32.56,
+                "label": "1929: 33"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "middle",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "1999-12-01",
+                "y": 44.2,
+                "label": "1999: 44"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -4
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "2026-08-01",
+                "y": 41.09,
+                "label": "2026: 41"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -10
           }
         ]
       }
     },
     {
-      "name": "graph",
-      "resourceName": "data",
-      "title": "Level ('price') of the S&P 500 index",
-      "specType": "simple",
-      "spec": { "type": "line", "group": "Date", "series": ["SP500"] }
+      "name": "real-vs-nominal",
+      "title": "After inflation, the S&P 500 is worth 60 times its 1871 level",
+      "description": "S&P 500 index level, in dollars of the day (grey) and adjusted for inflation to dollars of the latest month (black). Log scale, so equal steps are equal percentage changes.",
+      "resources": [
+        "data"
+      ],
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "Date"
+        ],
+        "filter": {
+          "field": "Real Price",
+          "gte": 1
+        },
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "Index level (log scale)",
+          "type": "log",
+          "tickFormat": ",.0f",
+          "grid": true
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "SP500",
+            "stroke": "#8b929d",
+            "tip": true
+          },
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "Real Price",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "1950-01-01",
+                "y": 30,
+                "label": "In dollars of the day"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "1950-01-01",
+                "y": 500,
+                "label": "Adjusted for inflation"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end"
+          }
+        ]
+      }
     }
   ],
   "collection": "stock-market-data"
