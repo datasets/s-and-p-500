@@ -190,17 +190,17 @@
             "type": "text",
             "staticData": [
               {
-                "x": "1872-01-01",
+                "x": "2026-12-01",
                 "y": 17,
-                "label": "Long-run average: about 17"
+                "label": "Long-run average: 17"
               }
             ],
             "x": "x",
             "y": "y",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "start",
-            "dy": -8
+            "textAnchor": "end",
+            "dy": 14
           },
           {
             "type": "text",
