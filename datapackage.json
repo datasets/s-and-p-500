@@ -300,8 +300,8 @@
             "type": "text",
             "staticData": [
               {
-                "x": "1950-01-01",
-                "y": 30,
+                "x": "1960-01-01",
+                "y": 10,
                 "label": "In dollars of the day"
               }
             ],
@@ -315,8 +315,8 @@
             "type": "text",
             "staticData": [
               {
-                "x": "1950-01-01",
-                "y": 500,
+                "x": "1900-01-01",
+                "y": 700,
                 "label": "Adjusted for inflation"
               }
             ],
@@ -324,7 +324,7 @@
             "y": "y",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "end"
+            "textAnchor": "start"
           }
         ]
       }
