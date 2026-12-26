@@ -6,7 +6,7 @@
   },
   "name": "s-and-p-500",
   "title": "S&P 500 index, dividends, earnings and P/E ratio since 1871",
-  "description": "US shares in December 2026 cost about 38 times their average earnings of the past ten years, more than twice the long-run average of about 18. In August they reached 41, the priciest since the dot-com bubble of 1999–2000. Monthly S&P 500 prices, dividends, earnings and Shiller's CAPE ratio since 1871, from Robert Shiller.",
+  "description": "US shares in December 2026 cost about 38 times their average inflation-adjusted earnings of the past ten years, more than twice the long-run average of about 18. In August they reached 41, the priciest since the dot-com bubble of 1999–2000. Monthly S&P 500 prices, dividends, earnings and Shiller's CAPE ratio since 1871, from Robert Shiller.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
