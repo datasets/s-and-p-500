@@ -2,8 +2,9 @@
 
 S&P 500 index data including level, dividend, earnings and P/E ratio on a
 monthly basis since 1871. The S&P 500 (Standard and Poor's 500) is a
-free-float, capitalization-weighted index of the top 500 publicly listed stocks
-in the US (top 500 by market cap).
+free-float, capitalization-weighted index of about 500 large companies listed
+in the US. A committee at S&P Dow Jones Indices picks them, so they are not
+simply the 500 largest.
 
 ## Data
 
