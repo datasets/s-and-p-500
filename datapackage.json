@@ -6,7 +6,7 @@
   },
   "name": "s-and-p-500",
   "title": "S&P 500 index, dividends, earnings and P/E ratio since 1871",
-  "description": "US shares cost about 38 times their average earnings of the past ten years, more than twice the long-run average of about 18. In August 2026 they reached 41, the priciest since the dot-com bubble of 1999–2000. Monthly S&P 500 prices, dividends, earnings and Shiller's CAPE ratio since 1871, from Robert Shiller.",
+  "description": "US shares in December 2026 cost about 38 times their average earnings of the past ten years, more than twice the long-run average of about 18. In August they reached 41, the priciest since the dot-com bubble of 1999–2000. Monthly S&P 500 prices, dividends, earnings and Shiller's CAPE ratio since 1871, from Robert Shiller.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -139,7 +139,7 @@
   "views": [
     {
       "name": "cape-ratio",
-      "title": "US shares reached their priciest since the dot-com bubble in 2026",
+      "title": "In August 2026 US shares were their priciest since the dot-com bubble",
       "description": "Shiller's CAPE ratio: the S&P 500's price divided by its average inflation-adjusted earnings over the previous ten years. The long-run average is about 18.",
       "resources": [
         "data"
@@ -256,7 +256,7 @@
     },
     {
       "name": "real-vs-nominal",
-      "title": "After inflation, the S&P 500 is worth 60 times its 1871 level",
+      "title": "After inflation, the S&P 500 in December 2026 stood at about 60 times its 1871 level",
       "description": "S&P 500 index level, in dollars of the day (grey) and adjusted for inflation to dollars of the latest month (black). Log scale, so equal steps are equal percentage changes.",
       "resources": [
         "data"
@@ -330,5 +330,6 @@
       }
     }
   ],
-  "collection": "stock-market-data"
+  "collection": "stock-market-data",
+  "status": "monitored"
 }

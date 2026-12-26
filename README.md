@@ -6,6 +6,15 @@ free-float, capitalization-weighted index of about 500 large companies listed
 in the US. A committee at S&P Dow Jones Indices picks them, so they are not
 simply the 500 largest.
 
+## What stands out
+
+- **US shares cost 41 times their average earnings of the past ten years in August 2026**, the most since the dot-com bubble of 1999 and 2000. In December it was 38. The average since 1881 is about 18.
+- **That measure peaked at 44 in December 1999** and was lowest in December 1920, at under 5.
+- **Recovering from a crash can take decades.** After inflation, and leaving out dividends, the index took until November 1958 to pass its level of September 1929, and until November 2014 to pass that of August 2000.
+- **From September 1929 to June 1932 it lost 81% after inflation.**
+
+Figures are monthly averages, except the latest month, which is a single day. They are as of December 2026.
+
 ## Data
 
 The data provided here is a tidied and CSV'd version of that collected and
