@@ -144,112 +144,228 @@
       "resources": [
         "data"
       ],
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "dateFields": [
-          "Date"
+        "width": "container",
+        "height": 360,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "titleFontWeight": "normal",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#9ca3af",
+            "tickColor": "#9ca3af"
+          },
+          "text": {
+            "fontSize": 12
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toDate(datum.Date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.PE10)",
+            "as": "cape"
+          },
+          {
+            "filter": "datum.cape >= 1"
+          }
         ],
-        "filter": {
-          "field": "PE10",
-          "gte": 1
-        },
-        "height": 400,
-        "marginLeft": 56,
-        "x": {
-          "label": null
-        },
-        "y": {
-          "label": "Price ÷ 10-year average earnings",
-          "grid": true,
-          "domain": [
-            0,
-            50
-          ]
-        },
-        "marks": [
+        "layer": [
           {
-            "type": "ruleY",
-            "staticData": [
-              {
-                "y": 18
-              }
-            ],
-            "y": "y",
-            "stroke": "#8b929d",
-            "strokeDasharray": "4,4",
-            "tip": false
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "cape",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Price ÷ 10-year average earnings",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "format": "%b %Y",
+                  "title": "Month"
+                },
+                {
+                  "field": "cape",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "CAPE ratio"
+                }
+              ]
+            }
           },
           {
-            "type": "line",
-            "x": "Date",
-            "y": "PE10",
-            "stroke": "#111827",
-            "tip": true
+            "data": {
+              "values": [
+                {
+                  "y": 18
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "2026-12-01",
-                "y": 18,
-                "label": "Long-run average: 18"
+            "data": {
+              "values": [
+                {
+                  "x": "1930-01-01",
+                  "y": 2
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "Dashed line: long-run average, 18",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "end",
-            "dy": 14
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "1929-09-01",
-                "y": 32.56,
-                "label": "1929: 33"
+            "data": {
+              "values": [
+                {
+                  "x": "1929-09-01",
+                  "y": 32.6
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "1929: 33",
+              "align": "center",
+              "dx": 0,
+              "dy": -9,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "middle",
-            "dy": -10
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "1999-12-01",
-                "y": 44.2,
-                "label": "1999: 44"
+            "data": {
+              "values": [
+                {
+                  "x": "1999-12-01",
+                  "y": 44.2
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "1999: 44",
+              "align": "right",
+              "dx": -5,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": -4
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "2026-08-01",
-                "y": 41.09,
-                "label": "2026: 41"
+            "data": {
+              "values": [
+                {
+                  "x": "2026-12-01",
+                  "y": 46
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "2026: 41",
+              "align": "right",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#f97316",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "end",
-            "dy": -10
+            }
           }
         ]
       }
@@ -261,70 +377,186 @@
       "resources": [
         "data"
       ],
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "dateFields": [
-          "Date"
+        "width": "container",
+        "height": 360,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "titleFontWeight": "normal",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#9ca3af",
+            "tickColor": "#9ca3af"
+          },
+          "text": {
+            "fontSize": 12
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toDate(datum.Date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum['Real Price'])",
+            "as": "real"
+          },
+          {
+            "calculate": "toNumber(datum.SP500)",
+            "as": "nominal"
+          },
+          {
+            "filter": "datum.real >= 1"
+          }
         ],
-        "filter": {
-          "field": "Real Price",
-          "gte": 1
-        },
-        "height": 400,
-        "marginLeft": 56,
-        "x": {
-          "label": null
-        },
-        "y": {
-          "label": "Index level (log scale)",
-          "type": "log",
-          "tickFormat": ",.0f",
-          "grid": true
-        },
-        "marks": [
+        "layer": [
           {
-            "type": "line",
-            "x": "Date",
-            "y": "SP500",
-            "stroke": "#8b929d",
-            "tip": true
-          },
-          {
-            "type": "line",
-            "x": "Date",
-            "y": "Real Price",
-            "stroke": "#111827",
-            "tip": true
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "1960-01-01",
-                "y": 10,
-                "label": "In dollars of the day"
+            "mark": {
+              "type": "line",
+              "color": "#9ca3af",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "nominal",
+                "type": "quantitative",
+                "scale": {
+                  "type": "log",
+                  "domain": [
+                    2,
+                    10000
+                  ]
+                },
+                "axis": {
+                  "title": "Index level (log scale)",
+                  "values": [
+                    10,
+                    100,
+                    1000,
+                    10000
+                  ],
+                  "format": ",d"
+                }
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "start"
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "x": "1900-01-01",
-                "y": 700,
-                "label": "Adjusted for inflation"
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "real",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "format": "%b %Y",
+                  "title": "Month"
+                },
+                {
+                  "field": "real",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "After inflation"
+                },
+                {
+                  "field": "nominal",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "In dollars of the day"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "1880-01-01",
+                  "y": 900
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "Adjusted for inflation",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
               }
-            ],
-            "x": "x",
-            "y": "y",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "start"
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "1955-01-01",
+                  "y": 9
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "In dollars of the day",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
           }
         ]
       }
