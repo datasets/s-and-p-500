@@ -254,7 +254,7 @@
             "data": {
               "values": [
                 {
-                  "x": "1930-01-01",
+                  "x": "2026-12-01",
                   "y": 2
                 }
               ]
@@ -262,8 +262,7 @@
             "mark": {
               "type": "text",
               "text": "Dashed line: long-run average, 18",
-              "align": "left",
-              "dx": 0,
+              "align": "right",
               "dy": 0,
               "fontSize": 12,
               "color": "#4b5563"
