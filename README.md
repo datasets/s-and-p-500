@@ -1,9 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/s-and-p-500"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-After the 1929 crash, US share prices took 29 years to climb back to where they had been, after inflation. S&P 500 level, dividends, earnings and P/E ratio, monthly since 1871. The S&P 500 (Standard and Poor's 500) is a
-free-float, capitalization-weighted index of about 500 large companies listed
-in the US. A committee at S&P Dow Jones Indices picks them, so they are not
-simply the 500 largest.
+Monthly S&P 500 historical data since 1871, as a CSV to download: price, dividends, earnings, inflation and P/E ratio. The S&P 500 (Standard and Poor's 500) is an index of about 500 large companies listed in the US, weighted by the value of the shares the public can trade. A committee at S&P Dow Jones Indices picks them, so they are not simply the 500 largest. After the 1929 crash, prices took 29 years to get back to where they had been, after inflation. Looking for the companies? See the [S&P 500 companies list](https://datahub.io/core/s-and-p-500-companies).
 
 ## What stands out
 
