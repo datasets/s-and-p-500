@@ -14,6 +14,10 @@ simply the 500 largest.
 
 The index as we know it, with 500 companies, dates from 1957; Shiller joined earlier series to it. Figures are monthly averages, except the latest month, which is a single day. They are as of December 2026.
 
+## Stories from this data
+
+- [The S&P 500 since 1871, with and without inflation](https://datahub.io/blog/150-years-of-the-s-p-500-what-the-data-really-shows): The S&P 500 has gone from under 5 points in 1871 to more than 7,000. Take out inflation and the climb is far smaller: after the late 1960s, prices took more than two decades to get ahead for good.
+
 ## Data
 
 The data provided here is a tidied and CSV'd version of that collected and
